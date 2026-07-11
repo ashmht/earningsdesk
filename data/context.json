@@ -1,0 +1,12 @@
+{
+  "consensus": [
+    {"metric": "q3_revenue", "value": 2.41, "unit": "usd_billions"},
+    {"metric": "q3_eps", "value": 1.02, "unit": "usd"},
+    {"metric": "q3_gross_margin", "value": 58.5, "unit": "percent"},
+    {"metric": "q4_revenue", "value": 2.55, "unit": "usd_billions"}
+  ],
+  "prior_guidance": [
+    {"metric": "q4_revenue", "value_text": "approximately $2.5 billion", "low": 2.45, "high": 2.55, "unit": "usd_billions"},
+    {"metric": "q4_gross_margin", "value_text": "58% to 59%", "low": 58.0, "high": 59.0, "unit": "percent"}
+  ]
+}

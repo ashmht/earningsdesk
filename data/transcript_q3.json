@@ -1,0 +1,22 @@
+{
+  "company": "Nimbra Semiconductor (fictional, ticker NMBR)",
+  "call": "Q3 FY2026 Earnings Call",
+  "segments": [
+    {"segment_id": "s01", "t_ms": 0, "speaker": "OPERATOR", "section": "PREPARED", "text": "Good afternoon and welcome to the Nimbra Semiconductor third quarter fiscal 2026 earnings call. Joining us today are CEO Dana Voss and CFO Marcus Lehane."},
+    {"segment_id": "s02", "t_ms": 14000, "speaker": "CEO", "section": "PREPARED", "text": "Thank you. Q3 was a record quarter. Revenue came in at $2.53 billion, up 38% year over year, driven by continued strength in our accelerator products."},
+    {"segment_id": "s03", "t_ms": 31000, "speaker": "CEO", "section": "PREPARED", "text": "Gross margin was 57.8% and diluted earnings per share was $1.09. Operating cash flow reached $940 million."},
+    {"segment_id": "s04", "t_ms": 47000, "speaker": "CEO", "section": "PREPARED", "text": "Our data center segment delivered $1.9 billion in revenue, now 75% of the total mix, with networking attach rates continuing to climb."},
+    {"segment_id": "s05", "t_ms": 66000, "speaker": "CEO", "section": "PREPARED", "text": "Given the demand signal, we are raising our fourth quarter revenue guidance to approximately $2.65 billion, up from our prior outlook of roughly $2.5 billion."},
+    {"segment_id": "s06", "t_ms": 84000, "speaker": "CFO", "section": "PREPARED", "text": "On profitability, we now expect fourth quarter gross margin of approximately 57.5%, reflecting a higher mix of first-generation Corvus systems as they ramp."},
+    {"segment_id": "s07", "t_ms": 101000, "speaker": "CFO", "section": "PREPARED", "text": "Our board has authorized an additional $500 million share repurchase program, bringing total remaining authorization to $1.2 billion."},
+    {"segment_id": "s08", "t_ms": 118000, "speaker": "OPERATOR", "section": "QA", "text": "We will now begin the question and answer session. Our first question comes from Priya Raman at Meridian Securities."},
+    {"segment_id": "s09", "t_ms": 130000, "speaker": "ANALYST", "section": "QA", "text": "Congrats on the quarter. Can you talk about hyperscaler ordering patterns into next year? Any change in linearity?"},
+    {"segment_id": "s10", "t_ms": 149000, "speaker": "CFO", "section": "QA", "text": "Demand remains broad-based, but to be transparent, we are seeing some near-term inventory digestion at two of our largest hyperscale customers as they rebalance rack configurations."},
+    {"segment_id": "s11", "t_ms": 171000, "speaker": "ANALYST", "section": "QA", "text": "Understood. And on supply, are you still constrained on advanced packaging capacity?"},
+    {"segment_id": "s12", "t_ms": 183000, "speaker": "CEO", "section": "QA", "text": "Packaging supply remains the gating factor. We expect to be supply constrained on Corvus through the first half of fiscal 2027 despite added capacity coming online."},
+    {"segment_id": "s13", "t_ms": 204000, "speaker": "ANALYST", "section": "QA", "text": "On the margin side, should we think of this quarter as the trough, with recovery as Corvus yields improve?"},
+    {"segment_id": "s14", "t_ms": 218000, "speaker": "CFO", "section": "QA", "text": "Yield curves are progressing, but it is too early to call the trough. We would guide you to be conservative on the pace of margin recovery over the next couple of quarters."},
+    {"segment_id": "s15", "t_ms": 239000, "speaker": "CEO", "section": "QA", "text": "Let me close by saying the demand environment is the strongest we have seen, and we are investing to meet it. Thank you for joining us."},
+    {"segment_id": "s16", "t_ms": 252000, "speaker": "OPERATOR", "section": "QA", "text": "This concludes today's call. You may now disconnect."}
+  ]
+}

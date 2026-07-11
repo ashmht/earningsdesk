@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>earningsdesk — NMBR Q3 FY2026</title>
+<style>
+  :root{
+    --ink:#171D26; --panel:#202834; --line:#2E3947;
+    --amber:#E5A83B; --pos:#4FB286; --neg:#D96A5B;
+    --text:#E9E6DF; --muted:#8B93A1;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans:"Inter",-apple-system,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--ink);color:var(--text);font-family:var(--sans);min-height:100vh}
+  header{display:flex;gap:24px;align-items:baseline;padding:14px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  header h1{font:600 15px var(--mono);color:var(--amber);letter-spacing:.08em}
+  .clock{font:600 15px var(--mono)}
+  .meter{font:12px var(--mono);color:var(--muted)}
+  .meter b{color:var(--text)}
+  .meter .blocked b{color:var(--amber)}
+  main{display:grid;grid-template-columns:1fr 380px;gap:0;height:calc(100vh - 49px)}
+  @media(max-width:800px){main{grid-template-columns:1fr;height:auto}}
+  #tape{overflow-y:auto;padding:16px 20px;border-right:1px solid var(--line)}
+  .seg{margin-bottom:14px;max-width:70ch}
+  .seg .who{font:11px var(--mono);color:var(--muted);letter-spacing:.1em;margin-bottom:2px}
+  .seg .who .t{color:var(--amber);margin-right:8px}
+  .seg p{font-size:14px;line-height:1.55}
+  #rail{overflow-y:auto;padding:16px;background:linear-gradient(180deg,#1B222D,var(--ink))}
+  #rail h2{font:600 11px var(--mono);color:var(--muted);letter-spacing:.14em;margin-bottom:12px}
+  .flag{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);
+        border-radius:6px;padding:10px 12px;margin-bottom:10px}
+  .flag.POSITIVE{border-left-color:var(--pos)} .flag.NEGATIVE{border-left-color:var(--neg)}
+  .flag .top{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--muted);margin-bottom:6px}
+  .flag .dir{font-weight:700}
+  .flag.POSITIVE .dir{color:var(--pos)} .flag.NEGATIVE .dir{color:var(--neg)}
+  .flag .sum{font-size:13.5px;line-height:1.45;margin-bottom:6px}
+  .flag .quote{font:12px var(--mono);color:var(--muted);border-left:2px solid var(--line);padding-left:8px}
+  .empty{font:12px var(--mono);color:var(--muted);padding:24px 4px;text-align:center}
+  @media(prefers-reduced-motion:no-preference){
+    .flag{animation:in .28s ease-out}
+    @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  }
+  .flag:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <h1>EARNINGSDESK</h1>
+  <span class="clock" id="clock">00:00</span>
+  <span class="meter">NMBR · Q3 FY2026 · replay</span>
+  <span class="meter">flags <b id="nflags">0</b></span>
+  <span class="meter blocked">ungrounded numbers blocked <b id="nblocked">0</b></span>
+</header>
+<main>
+  <section id="tape" aria-label="Live transcript"></section>
+  <aside id="rail" aria-label="Desk flags">
+    <h2>DESK FLAGS · BY PRIORITY</h2>
+    <div class="empty" id="empty">Listening. Material items appear here the moment they are said.</div>
+    <div id="cards"></div>
+  </aside>
+</main>
+<script>
+const tape=document.getElementById("tape"),cards=document.getElementById("cards");
+const clock=document.getElementById("clock"),nflags=document.getElementById("nflags");
+const nblocked=document.getElementById("nblocked"),empty=document.getElementById("empty");
+const mmss=ms=>{const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+const flags=new Map();
+const es=new EventSource("/events");
+es.addEventListener("segment",e=>{
+  const s=JSON.parse(e.data);clock.textContent=mmss(s.t_ms);
+  const d=document.createElement("div");d.className="seg";
+  d.innerHTML=`<div class="who"><span class="t">${mmss(s.t_ms)}</span>${s.speaker}</div><p></p>`;
+  d.querySelector("p").textContent=s.text;
+  tape.appendChild(d);tape.scrollTop=tape.scrollHeight;
+});
+es.addEventListener("flag",e=>{
+  const f=JSON.parse(e.data);flags.set(f.flag_id,f);empty.style.display="none";
+  render();nflags.textContent=flags.size;
+});
+es.addEventListener("stats",e=>{
+  nblocked.textContent=JSON.parse(e.data).ungrounded_dropped;
+});
+es.addEventListener("done",e=>{
+  const s=JSON.parse(e.data);nblocked.textContent=s.ungrounded_dropped;es.close();
+});
+function render(){
+  const sorted=[...flags.values()].sort((a,b)=>b.score-a.score);
+  cards.replaceChildren(...sorted.map(f=>{
+    const el=document.createElement("article");
+    el.className="flag "+f.direction;el.tabIndex=0;
+    const dir=f.direction==="POSITIVE"?"▲":f.direction==="NEGATIVE"?"▼":"◆";
+    el.innerHTML=`<div class="top"><span>${f.flag_type.replace("_"," ")} · ${mmss(f.first_seen_ms)}</span>
+      <span class="dir">${dir} ${f.score.toFixed(2)}</span></div>
+      <div class="sum"></div><div class="quote"></div>`;
+    el.querySelector(".sum").textContent=f.summary;
+    el.querySelector(".quote").textContent="“"+f.quote+"”";
+    return el;
+  }));
+}
+</script>
+</body>
+</html>
